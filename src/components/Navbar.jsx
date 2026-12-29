@@ -50,11 +50,11 @@ export function Navbar() {
           : 'bg-white/95 border-b border-[#102D46]/5'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 h-16">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-6 px-3 sm:px-6 lg:px-8 h-16">
         {/* Official Brand Logo */}
         <a
           href="#home"
-          className="flex shrink-0 items-center group focus:outline-none"
+          className="flex min-w-0 items-center group focus:outline-none"
           aria-label="PERISTAL by CuraSense Medical Home"
         >
           <BrandLogo />
@@ -97,7 +97,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="xl:hidden inline-flex items-center justify-center rounded-lg p-2 text-[#102D46] hover:bg-slate-100"
+          className="xl:hidden shrink-0 inline-flex items-center justify-center rounded-lg p-2 text-[#102D46] hover:bg-slate-100 border border-[#102D46]/10"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
         >
@@ -107,7 +107,7 @@ export function Navbar() {
 
       {/* Mobile / Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-[#102D46]/10 bg-white px-4 py-4 shadow-md">
+        <div className="xl:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-[#102D46]/10 bg-white px-4 py-4 shadow-lg">
           <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
             {siteConfig.navLinks.map((item) => {
               const isActive = activeId === item.id;

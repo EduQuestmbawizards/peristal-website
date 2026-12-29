@@ -1,10 +1,10 @@
 export function BrandLogo({ className = '', compact = false }) {
   return (
-    <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
+    <div className={`inline-flex items-center gap-2 sm:gap-3 select-none ${className}`}>
       {/* Pod Acoustic Icon */}
       <svg
         viewBox="0 0 64 52"
-        className="h-8 w-10 sm:h-9 sm:w-11 shrink-0"
+        className="h-7 w-9 sm:h-9 sm:w-11 shrink-0"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -41,14 +41,14 @@ export function BrandLogo({ className = '', compact = false }) {
       </svg>
 
       {/* Wordmark + Divider + Parent Brand */}
-      <div className="flex items-center gap-2 sm:gap-2.5">
-        <span className="font-display text-lg sm:text-xl font-extrabold tracking-[0.06em] text-[#0F2942] leading-none">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <span className="font-display text-base sm:text-xl font-extrabold tracking-[0.05em] text-[#0F2942] leading-none">
           PERISTAL
         </span>
         {!compact && (
           <>
-            <span className="h-4 sm:h-5 w-px bg-slate-300" aria-hidden="true" />
-            <span className="text-[11px] sm:text-xs font-medium text-[#0F7B78] leading-none whitespace-nowrap">
+            <span className="h-3.5 sm:h-5 w-px bg-slate-300 shrink-0" aria-hidden="true" />
+            <span className="text-[10px] sm:text-xs font-medium text-[#0F7B78] leading-none whitespace-nowrap">
               by Curasense Medical
             </span>
           </>
