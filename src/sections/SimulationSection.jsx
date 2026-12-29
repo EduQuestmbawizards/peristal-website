@@ -79,12 +79,12 @@ export function SimulationSection() {
             />
           </FadeInSection>
 
-          <FadeInSection delay={0.1} className="flex flex-wrap items-center gap-3">
+          <FadeInSection delay={0.1} className="flex flex-wrap sm:flex-nowrap shrink-0 items-center gap-3">
             <a
               href={siteConfig.simulationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#147D83] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#102D46] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#147D83] focus:ring-offset-2"
+              className="inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-xl bg-[#147D83] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#102D46] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#147D83] focus:ring-offset-2"
             >
               Explore Live Simulation
               <ArrowUpRight className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function SimulationSection() {
                 href={siteConfig.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#102D46]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#102D46] shadow-2xs transition-colors hover:border-[#0F7B78] hover:text-[#0F7B78]"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-xl border border-[#102D46]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#102D46] shadow-2xs transition-colors hover:border-[#0F7B78] hover:text-[#0F7B78]"
               >
                 <Play className="h-4 w-4 fill-current" />
                 Watch Innovation Video
