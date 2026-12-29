@@ -13,7 +13,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#102D46]">
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         <HeroSection />
         <ProblemSection />
         <InnovationSection />

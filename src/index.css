@@ -13,12 +13,17 @@
 }
 
 @layer base {
-  html, body {
+  html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
     font-family: var(--font-sans);
     color: #0F2942;
     background-color: #FFFFFF;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
