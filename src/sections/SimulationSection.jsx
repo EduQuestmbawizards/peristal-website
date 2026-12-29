@@ -11,6 +11,7 @@ import {
   Maximize2,
   Monitor,
   Image as ImageIcon,
+  Play,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { FadeInSection, HoverCard } from '../components/MotionPrimitives';
@@ -78,7 +79,7 @@ export function SimulationSection() {
             />
           </FadeInSection>
 
-          <FadeInSection delay={0.1}>
+          <FadeInSection delay={0.1} className="flex flex-wrap items-center gap-3">
             <a
               href={siteConfig.simulationUrl}
               target="_blank"
@@ -88,6 +89,17 @@ export function SimulationSection() {
               Explore Live Simulation
               <ArrowUpRight className="h-4 w-4" />
             </a>
+            {siteConfig.videoUrl && (
+              <a
+                href={siteConfig.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#102D46]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#102D46] shadow-2xs transition-colors hover:border-[#0F7B78] hover:text-[#0F7B78]"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                Watch Innovation Video
+              </a>
+            )}
           </FadeInSection>
         </div>
 

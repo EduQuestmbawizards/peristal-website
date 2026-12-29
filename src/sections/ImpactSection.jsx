@@ -1,4 +1,4 @@
-import { HeartHandshake, UserPlus, Building2, Mail, ArrowUpRight } from 'lucide-react';
+import { HeartHandshake, UserPlus, Building2, Mail, ArrowUpRight, Play } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { FadeInSection, HoverCard } from '../components/MotionPrimitives';
 import { SectionHeader } from '../components/SectionHeader';
@@ -114,7 +114,7 @@ export function ImpactSection() {
               intestinal acoustic signals are processed into ward-level monitoring
               trends.
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
                 href={siteConfig.simulationUrl}
                 target="_blank"
@@ -124,6 +124,17 @@ export function ImpactSection() {
                 Explore Live Simulation
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+              {siteConfig.videoUrl && (
+                <a
+                  href={siteConfig.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  <Play className="h-4 w-4 fill-current" />
+                  Watch Innovation Video
+                </a>
+              )}
             </div>
           </div>
         </FadeInSection>

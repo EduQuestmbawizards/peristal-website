@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { BrandLogo } from './BrandLogo';
 
@@ -33,6 +33,17 @@ export function Footer() {
               Live Simulation
               <ExternalLink className="h-3 w-3" />
             </a>
+            {siteConfig.videoUrl && (
+              <a
+                href={siteConfig.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#0F2942] hover:text-[#147D83]"
+              >
+                <Play className="h-3 w-3 fill-current" />
+                Innovation Video
+              </a>
+            )}
           </nav>
         </div>
 
