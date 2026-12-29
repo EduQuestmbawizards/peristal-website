@@ -1,21 +1,16 @@
 import { ExternalLink } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   return (
     <footer className="border-t border-[#102D46]/10 bg-[#F5F8FA] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-44 overflow-hidden rounded-lg bg-white px-2 flex items-center justify-center border border-[#102D46]/10">
-              <img
-                src={siteConfig.logoUrl}
-                alt="PERISTAL by Curasense Medical"
-                className="h-full w-full object-contain scale-[1.28]"
-              />
-            </div>
-            <p className="text-xs text-slate-500 hidden sm:block">
-              {siteConfig.competitionLabel} Innovation Concept
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <BrandLogo />
+            <p className="text-xs text-slate-500 hidden md:block">
+              • {siteConfig.competitionLabel} Innovation Concept
             </p>
           </div>
 

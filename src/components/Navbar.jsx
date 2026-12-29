@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X, ExternalLink } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { BrandLogo } from './BrandLogo';
 
 export function Navbar() {
   const [activeId, setActiveId] = useState('home');
@@ -53,16 +54,10 @@ export function Navbar() {
         {/* Official Brand Logo */}
         <a
           href="#home"
-          className="flex items-center gap-2 group focus:outline-none"
+          className="flex items-center group focus:outline-none"
           aria-label="PERISTAL by CuraSense Medical Home"
         >
-          <div className="h-10 w-44 sm:w-52 overflow-hidden rounded-md bg-white flex items-center justify-center">
-            <img
-              src={siteConfig.logoUrl}
-              alt="PERISTAL by Curasense Medical"
-              className="h-full w-full object-contain scale-[1.28]"
-            />
-          </div>
+          <BrandLogo />
         </a>
 
         {/* Desktop Navigation */}
