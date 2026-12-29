@@ -7,7 +7,7 @@ export const siteConfig = {
   competitionLabel: 'Conrad Challenge 2026–2027',
   simulationUrl: 'https://peristal-simulation.vercel.app/index.html',
   // Set to a real URL when the innovation video is deployed; keep null to keep the CTA hidden/disabled.
-  videoUrl: null,
+  videoUrl: 'https://www.youtube.com/watch?v=8NVjSN7HsEk',
   showDisabledVideoButton: true,
 
   navLinks: [
