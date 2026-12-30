@@ -112,76 +112,18 @@ export function ImpactSection() {
           </p>
         </FadeInSection>
 
-        {/* Future Vision & Phase 1 Seed Plan */}
+        {/* Future Vision */}
         <FadeInSection delay={0.12} className="mt-12">
-          <div className="grid gap-8 rounded-2xl border border-[#102D46]/10 bg-[#F3F8F9] p-7 sm:p-9 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-4">
-              <h3 className="text-xl font-bold text-[#0F2942]">
-                Looking Ahead
-              </h3>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-                Our long-term goal is to bridge early acoustic signal modeling with
-                rigorous engineering and clinical collaboration—ensuring every step
-                from benchtop prototype to bedside evaluation is guided by scientific
-                integrity and patient safety.
-              </p>
-            </div>
-
-            <div className="lg:col-span-8">
-              <h4 className="text-base font-bold text-[#0F2942]">
-                Phase 1 Seed Plan (~$5,000–$10,000)
-              </h4>
-              <p className="mt-1 text-xs text-slate-600">
-                Non-dilutive grants, maker-space support, and pitch competitions to build and bench-test the first physical pods.
-              </p>
-
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                    <span>• Hardware &amp; Fabrication</span>
-                    <span className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-[#0F7B78] border border-[#102D46]/10">
-                      ~$2,500
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                    Pod shells, piezo sensors, BLE boards, coin cells, and adhesives.
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                    <span>• IP &amp; Clinical Advisory</span>
-                    <span className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-[#0F7B78] border border-[#102D46]/10">
-                      ~$1,500–$3,000
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                    Provisional patent preparation, mentor review, and clinical advisory.
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                    <span>• Bench &amp; Acoustic Testing</span>
-                    <span className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-[#0F7B78] border border-[#102D46]/10">
-                      ~$2,000
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                    Test gel pad rig, speaker calibration, and waveform recording tools.
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                    <span>• Phase 2 (Post-Bench)</span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                    SBIR/STTR-style grants and angel seed funding for regulatory pathways and pilot hospital studies.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="rounded-2xl border border-[#102D46]/10 bg-[#F3F8F9] p-7 sm:p-9">
+            <h3 className="text-xl font-bold text-[#0F2942]">
+              Looking Ahead
+            </h3>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 max-w-4xl">
+              Our long-term goal is to bridge early acoustic signal modeling with
+              rigorous engineering and clinical collaboration—ensuring every step
+              from benchtop prototype to bedside evaluation is guided by scientific
+              integrity and patient safety.
+            </p>
           </div>
         </FadeInSection>
 

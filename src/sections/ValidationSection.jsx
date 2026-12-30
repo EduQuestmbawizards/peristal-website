@@ -10,7 +10,7 @@ const currentDevelopment = [
   'Simulated BLE communication and offline buffering.',
   'Contact-loss and battery scenarios.',
   'Conceptual 3D pod design.',
-  '14/14 reported automated software self-tests passed.',
+  '14/14 automated software self-tests passed.',
 ];
 
 const futureRoadmap = [
@@ -144,7 +144,7 @@ export function ValidationSection() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
               <div>
                 <h3 className="text-lg font-bold text-[#0F2942]">
-                  Funding &amp; Next Steps — Phase 1 Seed Plan (~$5,000–$10,000)
+                  Funding &amp; Next Steps — Seed Plan (~$5,000–$10,000)
                 </h3>
                 <p className="mt-1 text-xs text-slate-600">
                   Non-dilutive grants, maker-space support, and pitch competitions to build and bench-test the first physical pods.
