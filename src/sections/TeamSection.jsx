@@ -153,44 +153,6 @@ export function TeamSection() {
             </FadeInSection>
           ))}
         </div>
-
-        {/* Team Group Photo */}
-        <FadeInSection delay={0.1} className="mt-10">
-          <div className="overflow-hidden rounded-2xl border border-[#102D46]/12 bg-white shadow-2xs grid md:grid-cols-12 items-center">
-            <div className="md:col-span-7 aspect-[16/10] overflow-hidden bg-slate-100">
-              <img
-                src="/assets/team/team-group.jpg"
-                alt="CuraSense Medical Founding Team"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-            <div className="md:col-span-5 p-6 sm:p-8 space-y-4">
-              <span className="inline-block rounded-full bg-[#0F7B78]/12 px-3 py-1 text-xs font-semibold text-[#0F7B78]">
-                CuraSense Medical Founding Team
-              </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#0F2942]">
-                Team Peristal
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                United by a shared commitment to advancing non-invasive postoperative
-                monitoring, our founding team brings together strategic leadership,
-                wearable product architecture, and evidence-conscious acoustic research
-                for the Conrad Challenge 2026–2027.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-2">
-                <span className="rounded-lg bg-[#F3F8F9] px-3 py-1.5 text-xs font-semibold text-[#0F2942] border border-[#0F2942]/10">
-                  Shreenidhi Manthala · Founder &amp; CEO
-                </span>
-                <span className="rounded-lg bg-[#F3F8F9] px-3 py-1.5 text-xs font-semibold text-[#0F2942] border border-[#0F2942]/10">
-                  Marisa Zhao · CPO
-                </span>
-                <span className="rounded-lg bg-[#F3F8F9] px-3 py-1.5 text-xs font-semibold text-[#0F2942] border border-[#0F2942]/10">
-                  Pia Mody · CRO
-                </span>
-              </div>
-            </div>
-          </div>
-        </FadeInSection>
       </div>
     </section>
   );
