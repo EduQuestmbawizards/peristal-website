@@ -225,17 +225,17 @@ export function Pod3DThumbnail({
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-[#102D46]/12 bg-white shadow-2xs transition-colors hover:border-[#147D83]/40">
       <div className="relative h-52 w-full bg-[#090d16]">
-        <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#2EC4B6] border border-[#2EC4B6]/30">
-          {badge}
-        </span>
         {imageSrc ? (
           <img
             src={imageSrc}
             alt={title}
-            className="h-full w-full object-contain p-2"
+            className="h-full w-full object-cover"
           />
         ) : (
           <>
+            <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#2EC4B6] border border-[#2EC4B6]/30">
+              {badge}
+            </span>
             <span className="pointer-events-none absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2 py-0.5 text-[10px] text-teal-300 border border-teal-500/30">
               <RotateCw className="h-2.5 w-2.5 text-[#2EC4B6]" />
               Drag

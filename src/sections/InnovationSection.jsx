@@ -53,25 +53,25 @@ const podVisuals = [
   {
     title: 'Assembled 3D View',
     subtitle: 'Conceptual exterior geometry of the single-use disposable pod.',
-    mode: 'device',
+    imageSrc: '/assets/pod/assembled-3d.png',
     badge: 'Assembled 3D',
   },
   {
     title: 'Exploded View',
     subtitle: 'Conceptual 5-layer stack: shell, electronics, coin-cell power, piezo sensor, and adhesive ($12 BOM).',
-    mode: 'exploded',
+    imageSrc: '/assets/pod/exploded-view.png',
     badge: 'Exploded 3D',
   },
   {
     title: 'Cross-Sectional View',
     subtitle: 'Internal acoustic coupling path from skin interface to piezo element.',
-    mode: 'cross_section',
+    imageSrc: '/assets/pod/cross-section.png',
     badge: 'Cross-Section 3D',
   },
   {
     title: 'On-Patient Placement Illustration',
     subtitle: 'Proposed abdominal placement zone for non-invasive monitoring beside dressing.',
-    imageSrc: '/assets/pod/on-patient-bed.png',
+    imageSrc: '/assets/pod/on-patient-placement.png',
     badge: 'On-Patient 3D',
   },
 ];
