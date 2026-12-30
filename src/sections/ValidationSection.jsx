@@ -178,13 +178,17 @@ export function ValidationSection() {
                 </p>
               </div>
               <div className="rounded-xl border border-slate-100 bg-[#F3F8F9] p-4">
-                <div className="text-xs font-bold text-[#0F2942]">Phase 2 (Post-Bench)</div>
+                <div className="text-xs font-bold text-[#0F2942]">Post-Bench Funding</div>
                 <div className="mt-1 font-mono text-sm font-bold text-[#0F2942]">SBIR / STTR &amp; Angel</div>
                 <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                   SBIR/STTR-style grants and angel seed funding for regulatory pathways and pilot hospital studies.
                 </p>
               </div>
             </div>
+
+            <p className="mt-4 text-[11px] text-slate-500">
+              Note: Remaining buffer covers shipping, taxes, and spare consumables.
+            </p>
           </div>
         </FadeInSection>
       </div>
