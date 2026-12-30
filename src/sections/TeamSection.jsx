@@ -5,20 +5,20 @@ import { SectionHeader } from '../components/SectionHeader';
 
 const teamMembers = [
   {
-    id: 'marisa',
-    name: 'Marisa Zhao',
-    role: 'Chief Product Officer (CPO)',
-    photo: '/assets/team/marisa.jpg',
-    bio: 'Leads product architecture and human-centered ward design for Peristal, shaping the zero-friction, single-use disposable pod concept, placement ergonomics, and clinical dashboard experience.',
-    focus: ['Product Architecture', 'Wearable Pod Design', 'Ward UX'],
-  },
-  {
     id: 'shreenidhi',
     name: 'Shreenidhi Manthala',
     role: 'Founder & Chief Executive Officer (CEO)',
     photo: '/assets/team/shreenidhi.jpg',
     bio: "Leads CuraSense Medical and Peristal's overall vision, signal-processing architecture, zero-capital business strategy, and Conrad Challenge 2026–2027 innovation roadmap.",
     focus: ['Founder & Strategy', 'Signal Engineering', 'Zero-Capital Model'],
+  },
+  {
+    id: 'marisa',
+    name: 'Marisa Zhao',
+    role: 'Chief Product Officer (CPO)',
+    photo: '/assets/team/marisa.jpg',
+    bio: 'Leads product architecture and human-centered ward design for Peristal, shaping the zero-friction, single-use disposable pod concept, placement ergonomics, and clinical dashboard experience.',
+    focus: ['Product Architecture', 'Wearable Pod Design', 'Ward UX'],
   },
   {
     id: 'pia',
