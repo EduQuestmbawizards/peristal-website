@@ -44,7 +44,8 @@ export function TeamSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeInSection>
           <SectionHeader
-            eyebrow="Our Team • CuraSense Medical"
+            eyebrow="OUR TEAM • CuraSense Medical"
+            preserveEyebrowCase
             title="Driven by Curiosity. United by Innovation."
             description="Peristal (2026–2027) is the flagship project under CuraSense Medical, founded by Shreenidhi Manthala (Founder & CEO), with Marisa Zhao (CPO) and Pia Mody (CRO)."
           />
