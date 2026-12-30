@@ -15,31 +15,31 @@ const podComponents = [
     icon: Waves,
     title: 'Piezo Acoustic Sensor',
     description:
-      'Proposed piezoelectric sensing element positioned at the skin interface to capture low-amplitude abdominal acoustic vibrations.',
+      'Proposed piezoelectric sensing element positioned at the skin interface to capture low-amplitude abdominal acoustic vibrations (~200–1000 Hz band, ~$2.00).',
   },
   {
     icon: Cpu,
     title: 'Electronic Processing Unit',
     description:
-      'Compact signal conditioning and microcontroller concept designed to amplify, filter, and digitize raw acoustic signals.',
+      'Compact signal conditioning and microcontroller concept designed to amplify, filter, and digitize raw acoustic signals (~$4.20 combined board with BLE radio).',
   },
   {
     icon: Battery,
     title: 'Battery and Power System',
     description:
-      'Integrated single-use coin-cell power source sized for the intended postoperative monitoring window of a disposable wearable pod.',
+      'Integrated single-use coin-cell power source sized for the intended 5-day postoperative monitoring window of a disposable wearable pod (~$1.10, zero capital cost).',
   },
   {
     icon: Shield,
     title: 'Protective Shell',
     description:
-      'Low-profile outer housing concept intended to shield internal electronics from moisture and everyday clinical handling.',
+      'Low-profile 40 mm × 9 mm outer housing concept intended to shield internal electronics from moisture and everyday clinical handling (~$1.40 shell + $1.00 silicone skirt).',
   },
   {
     icon: Layers,
     title: 'Adhesive Layer',
     description:
-      'Skin-friendly medical-grade adhesive interface conceptualized to maintain steady acoustic coupling on the abdomen.',
+      'Skin-friendly medical-grade hydrogel adhesive interface conceptualized to maintain steady acoustic coupling on the abdomen (~$2.30).',
   },
   {
     icon: Radio,
@@ -58,7 +58,7 @@ const podVisuals = [
   },
   {
     title: 'Exploded View',
-    subtitle: 'Conceptual layer stack: shell, electronics, power, sensor, and adhesive.',
+    subtitle: 'Conceptual 5-layer stack: shell, electronics, coin-cell power, piezo sensor, and adhesive ($12 BOM).',
     mode: 'exploded',
     badge: 'Exploded 3D',
   },
@@ -70,8 +70,8 @@ const podVisuals = [
   },
   {
     title: 'On-Patient Placement Illustration',
-    subtitle: 'Proposed abdominal placement zone for non-invasive monitoring.',
-    mode: 'patient',
+    subtitle: 'Proposed abdominal placement zone for non-invasive monitoring beside dressing.',
+    imageSrc: '/assets/pod/on-patient-bed.png',
     badge: 'On-Patient 3D',
   },
 ];
@@ -112,6 +112,13 @@ export function InnovationSection() {
           })}
         </div>
 
+        {/* BOM Summary Line */}
+        <FadeInSection delay={0.08} className="mt-6 text-center">
+          <p className="text-xs font-medium text-slate-500">
+            Estimated total Bill of Materials (BOM): ~$12.00 per single-use pod • Proposed ward unit price: ~$30.00 • Zero capital hardware required.
+          </p>
+        </FadeInSection>
+
         {/* 4 Conceptual Visual Placeholders */}
         <FadeInSection className="mt-14">
           <div className="flex items-center justify-between gap-4 mb-5">
@@ -129,6 +136,7 @@ export function InnovationSection() {
                 title={visual.title}
                 subtitle={visual.subtitle}
                 mode={visual.mode}
+                imageSrc={visual.imageSrc}
                 badge={visual.badge}
               />
             ))}

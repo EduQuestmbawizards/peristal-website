@@ -17,7 +17,8 @@ const futureRoadmap = [
   {
     phase: 'Phase 1',
     title: 'Physical Prototype Development',
-    detail: 'Fabricate initial benchtop hardware incorporating piezo sensing and housing.',
+    detail:
+      'Fabricate initial benchtop hardware incorporating piezo sensing and housing. Target: ~$5,000–$10,000 in non-dilutive seed funding (student grants, maker-space support) to fabricate and bench-test the first pods.',
   },
   {
     phase: 'Phase 2',
@@ -136,6 +137,56 @@ export function ValidationSection() {
             </div>
           </FadeInSection>
         </div>
+
+        {/* Funding & Next Steps — Phase 1 Seed Plan */}
+        <FadeInSection delay={0.14} className="mt-8">
+          <div className="rounded-2xl border border-[#0F7B78]/25 bg-white p-6 sm:p-7 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+              <div>
+                <h3 className="text-lg font-bold text-[#0F2942]">
+                  Funding &amp; Next Steps — Phase 1 Seed Plan (~$5,000–$10,000)
+                </h3>
+                <p className="mt-1 text-xs text-slate-600">
+                  Non-dilutive grants, maker-space support, and pitch competitions to build and bench-test the first physical pods.
+                </p>
+              </div>
+              <span className="rounded-full bg-[#0F7B78]/10 px-3 py-1 text-xs font-semibold text-[#0F7B78]">
+                Planned Seed Allocation
+              </span>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-slate-100 bg-[#F3F8F9] p-4">
+                <div className="text-xs font-bold text-[#0F2942]">Hardware &amp; Fabrication</div>
+                <div className="mt-1 font-mono text-sm font-bold text-[#0F7B78]">~$2,500</div>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Pod shells, piezo sensors, BLE boards, coin cells, and adhesives.
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-[#F3F8F9] p-4">
+                <div className="text-xs font-bold text-[#0F2942]">Bench &amp; Acoustic Testing</div>
+                <div className="mt-1 font-mono text-sm font-bold text-[#0F7B78]">~$2,000</div>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Test gel pad rig, speaker calibration, and waveform recording tools.
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-[#F3F8F9] p-4">
+                <div className="text-xs font-bold text-[#0F2942]">IP &amp; Clinical Advisory</div>
+                <div className="mt-1 font-mono text-sm font-bold text-[#0F7B78]">~$1,500–$3,000</div>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Provisional patent preparation, mentor review, and clinical advisory.
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-[#F3F8F9] p-4">
+                <div className="text-xs font-bold text-[#0F2942]">Phase 2 (Post-Bench)</div>
+                <div className="mt-1 font-mono text-sm font-bold text-[#0F2942]">SBIR / STTR &amp; Angel</div>
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  SBIR/STTR-style grants and angel seed funding for regulatory pathways and pilot hospital studies.
+                </p>
+              </div>
+            </div>
+          </div>
+        </FadeInSection>
       </div>
     </section>
   );

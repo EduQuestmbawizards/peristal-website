@@ -7,19 +7,19 @@ const problemCards = [
     icon: Activity,
     title: 'Monitoring Challenges',
     description:
-      'Following abdominal or pelvic procedures, bowel motility can temporarily slow or pause. Tracking when normal activity resumes is an important part of postoperative care, yet continuous non-invasive monitoring options remain limited.',
+      'Following abdominal or pelvic surgery, up to 1 in 5 patients can develop postoperative ileus, where normal bowel motility temporarily slows or pauses. Tracking when normal activity resumes is an important part of postoperative care, yet continuous non-invasive monitoring options remain limited.',
   },
   {
     icon: Stethoscope,
     title: 'Clinical Observation',
     description:
-      'Conventional bedside assessment often relies on intermittent auscultation with a stethoscope and patient-reported symptoms, which can vary across observation intervals and provide limited longitudinal trend data.',
+      'Conventional bedside assessment often relies on intermittent stethoscope checks lasting only seconds a day and patient-reported symptoms, which can vary across observation intervals and provide limited longitudinal trend data.',
   },
   {
     icon: Clock,
     title: 'Timely Insights',
     description:
-      'Structured, continuous acoustic trend information could help care teams observe recovery patterns more consistently, highlighting the opportunity to explore dedicated non-invasive acoustic monitoring approaches.',
+      'Structured, continuous acoustic trend information could help care teams observe recovery patterns more consistently. While existing FDA-cleared systems like AbStats exist, Peristal explores a zero-capital, single-use disposable pod designed to fit standard ward supply budgets.',
   },
 ];
 

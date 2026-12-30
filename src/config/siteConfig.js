@@ -3,7 +3,7 @@ export const siteConfig = {
   parentBrand: 'CuraSense Medical',
   logoUrl: '/assets/logo/peristal-logo.jpg',
   topBannerText:
-    "A silent gut is the symptom, and Peristal hears it first — CuraSense Medical's flagship product giving surgical zero-capital visibility into bowel recovery.",
+    "A silent gut is the symptom, and Peristal hears it first — CuraSense Medical's flagship product giving surgical wards zero-capital visibility into bowel recovery.",
   competitionLabel: 'Conrad Challenge 2026–2027',
   simulationUrl: 'https://peristal-simulation.vercel.app/index.html',
   // Set to a real URL when the innovation video is deployed; keep null to keep the CTA hidden/disabled.
@@ -16,9 +16,9 @@ export const siteConfig = {
     { id: 'innovation', label: 'Our Innovation' },
     { id: 'how-it-works', label: 'How It Works' },
     { id: 'simulation', label: 'Simulation' },
-    { id: 'team', label: 'Our Team' },
     { id: 'validation', label: 'Validation' },
     { id: 'impact', label: 'Impact' },
+    { id: 'team', label: 'Our Team' },
   ],
 
   simulationParameters: [

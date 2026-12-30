@@ -1,4 +1,4 @@
-import { HeartHandshake, UserPlus, Building2, Mail, ArrowUpRight, Play } from 'lucide-react';
+import { HeartHandshake, UserPlus, Building2, ShoppingCart, Tag, TrendingUp, DollarSign, ArrowUpRight, Play } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { FadeInSection, HoverCard } from '../components/MotionPrimitives';
 import { SectionHeader } from '../components/SectionHeader';
@@ -8,19 +8,46 @@ const impactCards = [
     icon: HeartHandshake,
     title: 'For Patients',
     description:
-      'Potentially more structured monitoring insights during postoperative recovery.',
+      'Comfortable, cable-free postoperative monitoring designed to track bowel recovery quietly beside the surgical dressing without disrupting rest.',
   },
   {
     icon: UserPlus,
     title: 'For Healthcare Professionals',
     description:
-      'Potential access to additional activity trends for review, subject to future validation.',
+      'Ward-wide activity trends and explicit contact-loss alerts designed to help surgical teams see who needs a closer look—with zero charging trays or bedside setup.',
   },
   {
     icon: Building2,
     title: 'For Healthcare Systems',
     description:
-      'A potential additional approach to postoperative monitoring if feasibility and clinical value are established.',
+      'A zero-capital, single-use disposable model (~$30/pod) built to fit normal ward supply budgets while targeting costly postoperative ileus readmissions.',
+  },
+];
+
+const unitEconomics = [
+  {
+    icon: ShoppingCart,
+    metric: 'Parts Cost (BOM)',
+    value: '~$12.00 / pod',
+    note: '6 costed items; single-use, sealed coin cell',
+  },
+  {
+    icon: Tag,
+    metric: 'Target Price',
+    value: '$30.00 / pod',
+    note: 'Fits a normal ward supplies budget',
+  },
+  {
+    icon: TrendingUp,
+    metric: 'Gross Margin',
+    value: '60%',
+    note: '$18.00 gross profit per pod',
+  },
+  {
+    icon: DollarSign,
+    metric: 'Capital Cost',
+    value: '$0',
+    note: 'No reusable charging tray or bedside hardware',
   },
 ];
 
@@ -58,45 +85,45 @@ export function ImpactSection() {
           })}
         </div>
 
-        {/* Future Vision & Contact Placeholder */}
-        <FadeInSection delay={0.1} className="mt-14">
-          <div className="grid gap-8 rounded-2xl border border-[#102D46]/10 bg-[#F5F8FA] p-7 sm:p-9 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h3 className="text-xl font-bold text-[#102D46]">
-                Looking Ahead
-              </h3>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-                Our long-term goal is to bridge early acoustic signal modeling with
-                rigorous engineering and clinical collaboration—ensuring every step
-                from benchtop prototype to bedside evaluation is guided by scientific
-                integrity and patient safety.
-              </p>
-            </div>
+        {/* 4-Stat Strip — Unit Economics */}
+        <FadeInSection delay={0.1} className="mt-8">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {unitEconomics.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.metric}
+                  className="rounded-2xl border border-[#102D46]/10 bg-white p-5 shadow-2xs"
+                >
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <Icon className="h-4 w-4 text-[#0F7B78]" />
+                    <span>{item.metric}</span>
+                  </div>
+                  <div className="mt-2 font-mono text-2xl font-extrabold text-[#0F2942]">
+                    {item.value}
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">{item.note}</p>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+            On a 400-bed surgical service (~900 abdominal surgery patients/year), avoiding even 1–2 surgical readmissions can typically pay for an entire year&apos;s supply of disposable pods. Note: Our 5-layer single-use pod maps directly to the 6 costed items in the ~$12.00 BOM (electronics board $4.20, adhesive ring $2.30, piezo sensor $2.00, top shell $1.40, coin cell $1.10, and silicone skirt $1.00).
+          </p>
+        </FadeInSection>
 
-            <div className="lg:col-span-5 rounded-xl border border-[#102D46]/10 bg-white p-5">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#102D46]">
-                <Mail className="h-4 w-4 text-[#147D83]" />
-                <span>Contact Information (Placeholder)</span>
-              </div>
-              <dl className="mt-3 space-y-2 text-xs text-slate-600">
-                <div>
-                  <dt className="font-semibold text-[#102D46]">Competition:</dt>
-                  <dd>{siteConfig.contact.competitionTrack}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#102D46]">Team Email:</dt>
-                  <dd className="font-mono text-slate-500">
-                    {siteConfig.contact.emailPlaceholder}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#102D46]">Location:</dt>
-                  <dd className="text-slate-500">
-                    {siteConfig.contact.locationPlaceholder}
-                  </dd>
-                </div>
-              </dl>
-            </div>
+        {/* Future Vision */}
+        <FadeInSection delay={0.12} className="mt-12">
+          <div className="rounded-2xl border border-[#102D46]/10 bg-[#F3F8F9] p-7 sm:p-9">
+            <h3 className="text-xl font-bold text-[#0F2942]">
+              Looking Ahead
+            </h3>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 max-w-4xl">
+              Our long-term goal is to bridge early acoustic signal modeling with
+              rigorous engineering and clinical collaboration—ensuring every step
+              from benchtop prototype to bedside evaluation is guided by scientific
+              integrity and patient safety.
+            </p>
           </div>
         </FadeInSection>
 

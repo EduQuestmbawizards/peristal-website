@@ -1,4 +1,4 @@
-import { ArrowRight, Sliders, Info } from 'lucide-react';
+import { ArrowRight, Sliders, Info, Clock, ShieldAlert, Bell, HardDrive } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { FadeInSection } from '../components/MotionPrimitives';
 import { SectionHeader } from '../components/SectionHeader';
@@ -22,22 +22,45 @@ const workflowSteps = [
   {
     step: '04',
     title: 'Signal Acquisition',
-    detail: 'Analog front-end conditions and digitizes the waveform for analysis.',
+    detail: 'Analog front-end conditions and digitizes the waveform in duty-cycled windows for analysis.',
   },
   {
     step: '05',
     title: 'Signal Processing',
-    detail: 'Bandpass filtering isolates target frequencies and suppresses ambient noise.',
+    detail: 'Bandpass filtering isolates the 200–1000 Hz bowel sound band and suppresses heartbeat, breathing, speech, and ambient pump noise.',
   },
   {
     step: '06',
     title: 'Activity Index',
-    detail: 'Processed acoustic features map to a structured 0–100 Activity Index.',
+    detail: 'Processed acoustic features map to a structured 0–100 Activity Index (conceptual/simulated metric; not a clinically validated threshold).',
   },
   {
     step: '07',
     title: 'Ward Dashboard',
-    detail: 'Summarized trends and alerts are presented in a ward monitoring interface.',
+    detail: 'Summarized trends and alerts are sent via low-power BLE to a bedside/ward relay and displayed on a ward monitoring interface.',
+  },
+];
+
+const operationalProtocols = [
+  {
+    icon: Clock,
+    title: 'Duty Cycle',
+    detail: '2 min listening / 8 min sleeping (~5-day single-use coin cell)',
+  },
+  {
+    icon: ShieldAlert,
+    title: 'Contact-Loss Safety',
+    detail: 'Detached pod flags a fault—never misread as a quiet bowel',
+  },
+  {
+    icon: Bell,
+    title: 'Alert Rule',
+    detail: 'Low-activity alert fires only after 3 consecutive valid low windows',
+  },
+  {
+    icon: HardDrive,
+    title: 'Offline Buffer',
+    detail: '24-hour onboard memory',
   },
 ];
 
@@ -79,8 +102,38 @@ export function HowItWorksSection() {
           </div>
         </FadeInSection>
 
+        {/* Operational Parameters & Protocols Strip */}
+        <FadeInSection delay={0.12} className="mt-10">
+          <div className="rounded-2xl border border-[#0F7B78]/30 bg-[#0F2942] p-5 sm:p-6 text-white shadow-sm">
+            <div className="text-center mb-4">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#2EC4B6]">
+                Operational Parameters &amp; Protocols
+              </span>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {operationalProtocols.map((proto) => {
+                const Icon = proto.icon;
+                return (
+                  <div
+                    key={proto.title}
+                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-[#2EC4B6] mt-0.5" />
+                    <div>
+                      <div className="text-xs font-bold text-white">{proto.title}</div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                        {proto.detail}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </FadeInSection>
+
         {/* Simulation Configuration vs Physical Specs Distinction */}
-        <FadeInSection delay={0.14} className="mt-12">
+        <FadeInSection delay={0.14} className="mt-6">
           <div className="rounded-2xl border border-[#102D46]/12 bg-[#102D46] p-6 sm:p-8 text-white shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-white/12 pb-5">
               <div className="flex items-center gap-3">

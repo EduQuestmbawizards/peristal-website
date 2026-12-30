@@ -19,9 +19,9 @@ export default function App() {
         <InnovationSection />
         <HowItWorksSection />
         <SimulationSection />
-        <TeamSection />
         <ValidationSection />
         <ImpactSection />
+        <TeamSection />
       </main>
       <Footer />
     </div>

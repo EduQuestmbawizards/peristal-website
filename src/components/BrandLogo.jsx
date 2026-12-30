@@ -49,7 +49,7 @@ export function BrandLogo({ className = '', compact = false }) {
           <>
             <span className="h-3.5 sm:h-5 w-px bg-slate-300 shrink-0" aria-hidden="true" />
             <span className="text-[10px] sm:text-xs font-medium text-[#0F7B78] leading-none whitespace-nowrap">
-              by Curasense Medical
+              by CuraSense Medical
             </span>
           </>
         )}

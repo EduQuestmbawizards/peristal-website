@@ -4,14 +4,11 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RotateCw } from 'lucide-react';
 
 const LAYER_POSITIONS = {
-  top_shell: { device: 0.34, exploded: 1.38, cross_section: 0.34, patient: 0.44 },
-  led: { device: 0.50, exploded: 1.75, cross_section: 0.50, patient: 0.60 },
-  pcb: { device: 0.18, exploded: 0.88, cross_section: 0.18, patient: 0.28 },
-  battery: { device: 0.03, exploded: 0.38, cross_section: 0.03, patient: 0.13 },
-  piezo: { device: -0.09, exploded: -0.12, cross_section: -0.09, patient: 0.01 },
-  membrane: { device: -0.16, exploded: -0.55, cross_section: -0.16, patient: -0.06 },
-  adhesive: { device: -0.23, exploded: -0.98, cross_section: -0.23, patient: -0.13 },
-  skirt: { device: -0.28, exploded: -1.42, cross_section: -0.28, patient: -0.18 },
+  top_shell: { device: 0.30, exploded: 1.25, cross_section: 0.30 },
+  pcb: { device: 0.14, exploded: 0.62, cross_section: 0.14 },
+  battery: { device: 0.0, exploded: 0.0, cross_section: 0.0 },
+  piezo: { device: -0.12, exploded: -0.62, cross_section: -0.12 },
+  adhesive: { device: -0.23, exploded: -1.20, cross_section: -0.23 },
 };
 
 export function Pod3DThumbnail({
@@ -19,10 +16,12 @@ export function Pod3DThumbnail({
   subtitle,
   mode = 'device',
   badge = 'Interactive 3D',
+  imageSrc = null,
 }) {
   const mountRef = useRef(null);
 
   useEffect(() => {
+    if (imageSrc) return;
     const container = mountRef.current;
     if (!container) return;
 
@@ -31,7 +30,7 @@ export function Pod3DThumbnail({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-    camera.position.set(0, mode === 'exploded' ? 2.4 : 2.1, mode === 'exploded' ? 6.6 : 5.1);
+    camera.position.set(0, mode === 'exploded' ? 2.4 : 2.1, mode === 'exploded' ? 6.4 : 5.0);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -50,7 +49,6 @@ export function Pod3DThumbnail({
     controls.autoRotate = true;
     controls.autoRotateSpeed = 1.0;
 
-    // High-contrast studio + cyan lighting matching simulation
     scene.add(new THREE.AmbientLight(0xdbeafe, 0.55));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(4, 7, 5);
@@ -69,7 +67,6 @@ export function Pod3DThumbnail({
 
     const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
     const isCrossSection = mode === 'cross_section';
-    const isPatient = mode === 'patient';
     const thetaLen = isCrossSection ? Math.PI * 1.5 : Math.PI * 2;
 
     const makeMat = (opts, usePlane = false) =>
@@ -93,19 +90,16 @@ export function Pod3DThumbnail({
     );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = 0.13;
-    shellGroup.add(ring);
+    const led = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.13, 0.16, 0.07, 24),
+      makeMat({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.9 })
+    );
+    led.position.y = 0.16;
+    shellGroup.add(ring, led);
     shellGroup.position.y = LAYER_POSITIONS.top_shell[mode];
     podGroup.add(shellGroup);
 
-    // 2. LED
-    const led = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.14, 0.17, 0.09, 24),
-      makeMat({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.9 })
-    );
-    led.position.y = LAYER_POSITIONS.led[mode];
-    podGroup.add(led);
-
-    // 3. PCB
+    // 2. PCB
     const pcb = new THREE.Mesh(
       new THREE.CylinderGeometry(1.26, 1.26, 0.08, 48, 1, false, 0, thetaLen),
       makeMat({ color: 0x0f766e, roughness: 0.28, metalness: 0.35 })
@@ -113,7 +107,7 @@ export function Pod3DThumbnail({
     pcb.position.y = LAYER_POSITIONS.pcb[mode];
     podGroup.add(pcb);
 
-    // 4. Coin Cell + Retaining Clip
+    // 3. Coin Cell + Retaining Clip
     const cellGroup = new THREE.Group();
     cellGroup.add(
       new THREE.Mesh(
@@ -130,16 +124,16 @@ export function Pod3DThumbnail({
     cellGroup.position.y = LAYER_POSITIONS.battery[mode];
     podGroup.add(cellGroup);
 
-    // 5. Piezo
+    // 4. Piezo Disc
     const piezoGroup = new THREE.Group();
     piezoGroup.add(
       new THREE.Mesh(
-        new THREE.CylinderGeometry(0.96, 0.96, 0.05, 48, 1, false, 0, thetaLen),
+        new THREE.CylinderGeometry(0.96, 0.96, 0.055, 48, 1, false, 0, thetaLen),
         makeMat({ color: 0xd97706, roughness: 0.2, metalness: 0.85 })
       )
     );
     const ceramic = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.64, 0.64, 0.065, 48),
+      new THREE.CylinderGeometry(0.64, 0.64, 0.07, 48),
       makeMat({ color: 0xffffff, emissive: 0xe2e8f0, emissiveIntensity: 0.25, roughness: 0.25 })
     );
     ceramic.position.y = 0.01;
@@ -147,15 +141,7 @@ export function Pod3DThumbnail({
     piezoGroup.position.y = LAYER_POSITIONS.piezo[mode];
     podGroup.add(piezoGroup);
 
-    // 6. Membrane
-    const membrane = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.16, 1.16, 0.05, 48, 1, false, 0, thetaLen),
-      makeMat({ color: 0x94a3b8, roughness: 0.25, metalness: 0.4 })
-    );
-    membrane.position.y = LAYER_POSITIONS.membrane[mode];
-    podGroup.add(membrane);
-
-    // 7. Hydrogel Ring
+    // 5. Hydrogel Adhesive Ring
     const hydro = new THREE.Mesh(
       new THREE.TorusGeometry(1.18, 0.21, 18, 48),
       makeMat({
@@ -171,24 +157,6 @@ export function Pod3DThumbnail({
     hydro.scale.z = 0.35;
     hydro.position.y = LAYER_POSITIONS.adhesive[mode];
     podGroup.add(hydro);
-
-    // 8. Skirt
-    const skirt = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.56, 1.72, 0.14, 48, 1, false, 0, thetaLen),
-      makeMat({ color: 0x334155, roughness: 0.3, metalness: 0.35 })
-    );
-    skirt.position.y = LAYER_POSITIONS.skirt[mode];
-    podGroup.add(skirt);
-
-    // Patient skin base for On-Patient mode
-    if (isPatient) {
-      const skin = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.6, 2.6, 0.32, 48),
-        new THREE.MeshStandardMaterial({ color: 0xe2c6b0, roughness: 0.75 })
-      );
-      skin.position.y = -0.45;
-      podGroup.add(skin);
-    }
 
     const onDown = () => {
       controls.autoRotate = false;
@@ -247,31 +215,37 @@ export function Pod3DThumbnail({
       renderer.domElement.removeEventListener('pointerdown', onDown);
       renderer.domElement.removeEventListener('pointerup', onUp);
       controls.dispose();
-      if (container.contains(domElemRef(renderer))) {
+      if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
       renderer.dispose();
     };
-  }, [mode]);
-
-  function domElemRef(r) {
-    return r.domElement;
-  }
+  }, [mode, imageSrc]);
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-[#102D46]/12 bg-white shadow-2xs transition-colors hover:border-[#147D83]/40">
       <div className="relative h-52 w-full bg-[#090d16]">
-        <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#54B9B0] border border-[#54B9B0]/30">
+        <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#2EC4B6] border border-[#2EC4B6]/30">
           {badge}
         </span>
-        <span className="pointer-events-none absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2 py-0.5 text-[10px] text-teal-300 border border-teal-500/30">
-          <RotateCw className="h-2.5 w-2.5 text-[#54B9B0]" />
-          Drag
-        </span>
-        <div ref={mountRef} className="relative z-10 h-full w-full" />
+        {imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={title}
+            className="h-full w-full object-contain p-2"
+          />
+        ) : (
+          <>
+            <span className="pointer-events-none absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-full bg-slate-900/85 px-2 py-0.5 text-[10px] text-teal-300 border border-teal-500/30">
+              <RotateCw className="h-2.5 w-2.5 text-[#2EC4B6]" />
+              Drag
+            </span>
+            <div ref={mountRef} className="relative z-10 h-full w-full" />
+          </>
+        )}
       </div>
       <div className="p-4 text-center">
-        <h4 className="text-sm font-bold text-[#102D46]">{title}</h4>
+        <h4 className="text-sm font-bold text-[#0F2942]">{title}</h4>
         <p className="mt-1 text-xs text-slate-500 leading-relaxed">{subtitle}</p>
       </div>
     </div>
