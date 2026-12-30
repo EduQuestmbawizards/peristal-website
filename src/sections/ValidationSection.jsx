@@ -112,7 +112,7 @@ export function ValidationSection() {
               </p>
 
               <ol className="mt-5 space-y-4">
-                {futureRoadmap.map((stage, idx) => (
+                {futureRoadmap.map((stage) => (
                   <li
                     key={stage.title}
                     className="flex items-start gap-3.5 rounded-xl border border-slate-100 bg-[#F5F8FA] p-3.5"
@@ -121,7 +121,7 @@ export function ValidationSection() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-[11px] font-semibold uppercase text-[#147D83]">
-                          {idx + 1}. {stage.phase}
+                          {stage.phase}
                         </span>
                       </div>
                       <h4 className="text-sm font-bold text-[#102D46]">
